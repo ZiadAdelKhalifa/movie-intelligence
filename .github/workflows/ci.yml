@@ -53,8 +53,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE_REPO: ${{ secrets.HF_SPACE_REPO }}
         run: |
-          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE_REPO" ]; then
-            echo "Skipping CD: configure HF_TOKEN and HF_SPACE_REPO in GitHub Actions secrets."
-            exit 0
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Missing HF_TOKEN secret in GitHub Actions Repository Secrets."
+            exit 1
           fi
-          git push --force "https://hf:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_REPO}" main:main
+          TARGET_SPACE="${HF_SPACE_REPO:-Ziad0Adel/movie-intelligence}"
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${TARGET_SPACE}" main:main
