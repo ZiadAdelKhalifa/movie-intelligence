@@ -1,28 +1,25 @@
-"""Smoke tests for the FastAPI web server (health, UI, and missing-key guard)."""
+"""Smoke tests for the Gradio web app wrapper."""
 
 from __future__ import annotations
 
-from fastapi.testclient import TestClient
+import asyncio
 
-from app import app
+import gradio as gr
 
-client = TestClient(app)
-
-
-def test_health_endpoint_returns_ok():
-    resp = client.get("/health")
-    assert resp.status_code == 200
-    assert resp.json() == {"status": "ok", "agent": "criticus_cut_director"}
+from app import chat_turn, demo
 
 
-def test_index_serves_chat_ui():
-    resp = client.get("/")
-    assert resp.status_code == 200
-    assert "Criticus Cut" in resp.text
+def test_gradio_demo_instance_created():
+    assert isinstance(demo, gr.Blocks)
 
 
-def test_chat_returns_503_when_no_api_key_configured(monkeypatch):
+def test_chat_turn_handles_empty_message():
+    reply = asyncio.run(chat_turn("   "))
+    assert "Please enter a message" in reply
+
+
+def test_chat_turn_reports_missing_api_key(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    resp = client.post("/api/chat", json={"message": "Recommend a sci-fi movie"})
-    assert resp.status_code == 503
+    reply = asyncio.run(chat_turn("Recommend a sci-fi movie"))
+    assert "not configured" in reply
