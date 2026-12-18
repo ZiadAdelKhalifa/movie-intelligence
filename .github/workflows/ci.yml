@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   test:
-    name: Lint & Pytest (Python 3.12)
+    name: CI — Compile & Pytest (Python 3.12)
     runs-on: ubuntu-latest
 
     steps:
@@ -31,7 +31,30 @@ jobs:
           pip install -r requirements.txt
 
       - name: Syntax & bytecode check
-        run: python -m compileall -q movie_intelligence tests
+        run: python -m compileall -q app.py movie_intelligence tests
 
-      - name: Run pytest guardrails & tools suite
+      - name: Run automated pytest suite
         run: pytest -v
+
+  deploy:
+    name: CD — Deploy to Hugging Face Spaces
+    needs: test
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full history for Hugging Face sync
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ secrets.HF_SPACE_REPO }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE_REPO" ]; then
+            echo "Skipping CD: configure HF_TOKEN and HF_SPACE_REPO in GitHub Actions secrets."
+            exit 0
+          fi
+          git push --force "https://hf:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_REPO}" main:main

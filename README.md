@@ -1,3 +1,13 @@
+---
+title: Multi-Agent Movie Intelligence
+emoji: 🎬
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Multi-Agent Movie Intelligence System
 
 [![CI](https://github.com/ZiadAdelKhalifa/movie-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/ZiadAdelKhalifa/movie-intelligence/actions/workflows/ci.yml)

@@ -3,3 +3,5 @@ litellm>=1.60.0
 mcp-server-fetch>=0.6.0
 pydantic>=2.7.0
 pytest>=8.0.0
+sqlalchemy[asyncio]>=2.0.0
+aiosqlite>=0.20.0
