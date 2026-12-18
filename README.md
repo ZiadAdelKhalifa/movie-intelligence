@@ -1,5 +1,9 @@
 # Multi-Agent Movie Intelligence System
 
+[![CI](https://github.com/ZiadAdelKhalifa/movie-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/ZiadAdelKhalifa/movie-intelligence/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Google ADK](https://img.shields.io/badge/Google-ADK%20%7C%20MCP-4285F4.svg)](https://google.github.io/adk-docs/)
+
 A multilingual, context-aware multi-agent AI system built with **Google Agent Development Kit (ADK)**, **Model Context Protocol (MCP)**, **LiteLLM / OpenRouter**, **Pydantic**, and layered deterministic **safety guardrails**.
 
 ## Architecture
@@ -56,8 +60,8 @@ movie-intelligence/
 ### 1. Clone & Install
 
 ```powershell
-git clone https://github.com/ZiadAdelKhalifa/multi-agent-movie-intelligence.git
-cd multi-agent-movie-intelligence
+git clone https://github.com/ZiadAdelKhalifa/movie-intelligence.git
+cd movie-intelligence
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
 ```
