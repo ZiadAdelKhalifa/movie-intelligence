@@ -11,9 +11,24 @@ from google.adk.runners import Runner
 from google.adk.sessions import DatabaseSessionService
 from google.genai import types
 
+try:
+    import spaces
+except ImportError:  # Local / CI environments without Hugging Face ZeroGPU runtime
+    spaces = None
+
 from movie_intelligence.agent import root_agent
 
 APP_NAME = "movie_intelligence"
+
+
+def _gpu_decorator():
+    return spaces.GPU if spaces is not None else (lambda fn: fn)
+
+
+@_gpu_decorator()
+def _zerogpu_ready() -> str:
+    """Register a @spaces.GPU hook so Hugging Face ZeroGPU runtime keeps the Space alive."""
+    return "ready"
 
 
 def _default_session_db_url() -> str:
